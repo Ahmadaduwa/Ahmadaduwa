@@ -10,8 +10,6 @@ export const LINKS = {
   instagram: { label: "Instagram", href: "https://www.instagram.com/wa.securedev/" },
   youtube: { label: "YouTube", href: "https://www.youtube.com/@wa.securedev" },
   fastwork: { label: "Fastwork", href: "https://fastwork.com/user/wa.securedev" },
-  redpilot: { label: "RedPilot", href: "https://redpilot.kat4na.com/" },
-  php2shell: { label: "PHP2Shell Scanner", href: "https://php2shell-scaner.kat4na.com/" },
 } as const
 
 export type LinkKey = keyof typeof LINKS
