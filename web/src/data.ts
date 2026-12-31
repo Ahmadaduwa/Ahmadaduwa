@@ -259,14 +259,14 @@ export const PROJECTS: Project[] = [
     tags: ["C", "pthreads", "ALSA", "FFT", "MQTT"],
     links: [{ label: "Code", href: "https://github.com/Ahmadaduwa/PROJECT_TESA_2024" }],
     art: {
-      kind: "tree",
-      root: "sound_app.c",
-      rows: [
-        ["├─ alsa_thr.c  ", "capture 48 kHz"],
-        ["├─ fft_thr.c   ", "FFT + KNN"],
-        ["├─ db_helper.c ", "SQLite"],
-        ["└─ iot_app.c   ", "MQTT"],
-      ],
+      kind: "image",
+      src: "assets/img/projects/real-time-audio-iot.jpg",
+      w: 1440,
+      h: 900,
+      shot: {
+        full: "assets/img/projects/real-time-audio-iot.jpg",
+        alt: "ภาพหน้าจอจำลอง Real-time Audio Signal IoT — เส้นเสียง 48 kHz, สเปกตรัม FFT + KNN และแผนผัง thread ของ sound_app.c บนอุปกรณ์ embedded",
+      },
     },
   },
 ]
