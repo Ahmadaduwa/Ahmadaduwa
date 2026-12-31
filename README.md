@@ -104,6 +104,7 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 - **[RedPilot](https://redpilot.kat4na.com/)** — live threat-intelligence platform for pentesters: CVE, Exploit/PoC, Threat Pulse, Google Dorks, GTFOBins/LOLBAS with web console, CLI, API, and MCP server for AI agents
 - **[PHP2Shell Scanner](https://php2shell-scaner.kat4na.com/)** — live PHP webshell exposure scanner: 3-layer recon/analysis/bounded verification for upload-progress, session poisoning, LFI and unserialize misconfigurations with evidence reports
 - [BanditOverTheWire](https://github.com/Ahmadaduwa/BanditOverTheWire) — walkthrough of OverTheWire Bandit (levels 0–33) with a report and screenshot per level
+- **Student Capture — Gate Attendance** — edge-AI facial-recognition attendance console (real school gate deployment): InsightFace ArcFace on CUDA, Rust backend, Next.js, PostgreSQL 18 + pgvector, Redis, Nginx gateway with CSP nonce/rate-limit; no face images stored (PDPA)
 
 ---
 

@@ -39,6 +39,8 @@ export interface Shot {
 
 export interface Project {
   id: string
+  /** Overrides the default "first card is the wide feature" layout. */
+  featured?: boolean
   status: string
   title: string
   summary: string
@@ -132,6 +134,31 @@ export const PROJECTS: Project[] = [
       shot: {
         full: "assets/img/projects/php2shell.jpg",
         alt: "หน้าเว็บ PHP2Shell Scanner แสดงหน้าเช็กว่า PHP server ถูกเปิดเผยต่อ PHP2Shell หรือไม่ พร้อมช่องกรอกโดเมนหรือ IP",
+      },
+    },
+  },
+  {
+    id: "student-capture",
+    status: "Production · Edge-AI gate attendance",
+    title: "Student Capture — Gate Attendance",
+    summary: "ระบบเช็คชื่อนักเรียนหน้าประตูด้วยใบหน้าแบบ real-time — กล้อง IP หลายช่อง, AI บน edge GPU, backend Rust, Next.js console และ PostgreSQL + pgvector ใน Docker",
+    metrics: [["cameras", "4"], ["students", "2,000"], ["face images", "0 stored"]],
+    role: "พัฒนาทั้งระบบ — Edge AI, backend, frontend, gateway และ deployment",
+    brief: [
+      ["ปัญหา", "นักเรียนกว่าพันคนผ่านประตูพร้อมกันในช่วงเช้า การเช็คชื่อด้วยมือช้าและเสี่ยงตกหล่น อีกทั้งภาพใบหน้าและข้อมูลนักเรียนเป็นข้อมูลอ่อนไหวตาม PDPA"],
+      ["วิธีทำ", "สกัด face embedding 512 มิติด้วย ArcFace บน edge GPU (CUDA), เก็บเวกเตอร์ใน PostgreSQL + pgvector แทนการเก็บรูป, backend Rust + Redis + Nginx gateway พร้อม CSP nonce, rate limit และ audit log แบบ hash chain"],
+      ["ผลลัพธ์", "ใช้งานจริงที่ประตูโรงเรียน — เช็คชื่อหลายกล้องแบบ real-time โดยไม่บันทึกภาพใบหน้าลงดิสก์ (PDPA) พร้อมรายงาน ปฏิทินวันหยุด และรายชื่อฉุกเฉิน"],
+    ],
+    tags: ["Edge AI", "Face Recognition", "Rust", "Next.js", "PostgreSQL", "pgvector", "Docker", "PDPA"],
+    links: [],
+    art: {
+      kind: "image",
+      src: "assets/img/projects/student-capture.jpg",
+      w: 1440,
+      h: 900,
+      shot: {
+        full: "assets/img/projects/student-capture.jpg",
+        alt: "หน้า Dashboard ของ Student Capture — Gate Attendance แสดงสถิติการเช็คชื่อ สถานะกล้อง (ปิดภาพด้วย PDPA) และรายชื่อผู้เข้าประตูล่าสุดที่ปิดข้อมูลส่วนบุคคล",
       },
     },
   },

@@ -129,7 +129,7 @@ export function Projects({ open }: { open: OpenShots }) {
         />
         <div className="bento">
           {PROJECTS.map((project, i) => (
-            <ProjectCard key={project.id} project={project} feature={i === 0} open={open} />
+            <ProjectCard key={project.id} project={project} feature={project.featured ?? i === 0} open={open} />
           ))}
         </div>
         <SoWhat>

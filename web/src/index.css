@@ -2285,13 +2285,8 @@ img.broken {
 }
 
 .proj {
-  grid-column: span 2;
-  border-radius: 18px;
-}
-
-.proj:nth-child(2),
-.proj:nth-child(3) {
   grid-column: span 3;
+  border-radius: 18px;
 }
 
 .proj-feature {
@@ -2418,6 +2413,10 @@ details .brief dd {
 .proj-links {
   gap: 8px 18px;
   font-size: 14px;
+}
+
+.proj-links:empty {
+  display: none;
 }
 
 /* toolbox */
