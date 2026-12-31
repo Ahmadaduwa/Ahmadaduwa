@@ -100,14 +100,14 @@ export const PROJECTS: Project[] = [
     tags: ["Threat Intelligence", "CVE", "Exploit", "MCP", "Go", "Next.js"],
     links: [{ label: "Live", href: "https://redpilot.kat4na.com/" }],
     art: {
-      kind: "tree",
-      root: "redpilot triage CVE-2021-44228",
-      rows: [
-        ["├─ CVE detail ", "CVSS · EPSS · KEV"],
-        ["├─ exploits   ", "public PoCs"],
-        ["├─ threat     ", "pulses in the wild"],
-        ["└─ output     ", "table · JSON · SARIF"],
-      ],
+      kind: "image",
+      src: "assets/img/projects/redpilot.jpg",
+      w: 1440,
+      h: 900,
+      shot: {
+        full: "assets/img/projects/redpilot.jpg",
+        alt: "หน้าเว็บ RedPilot แสดงแดชบอร์ด Threat Intelligence พร้อม CVE, KEV, Exploits และกราฟ 3D Correlation Sphere",
+      },
     },
   },
   {
@@ -125,14 +125,14 @@ export const PROJECTS: Project[] = [
     tags: ["Web Security", "PHP", "Scanner", "Go", "Next.js", "Docker"],
     links: [{ label: "Live", href: "https://php2shell-scaner.kat4na.com/" }],
     art: {
-      kind: "tree",
-      root: "php2shell scan https://target",
-      rows: [
-        ["├─ recon      ", "PHP version · upload_progress"],
-        ["├─ analyze    ", "session · LFI · unserialize"],
-        ["├─ verify     ", "bounded canary proof"],
-        ["└─ report     ", "verdict · evidence SHA-256"],
-      ],
+      kind: "image",
+      src: "assets/img/projects/php2shell.jpg",
+      w: 1440,
+      h: 900,
+      shot: {
+        full: "assets/img/projects/php2shell.jpg",
+        alt: "หน้าเว็บ PHP2Shell Scanner แสดงหน้าเช็กว่า PHP server ถูกเปิดเผยต่อ PHP2Shell หรือไม่ พร้อมช่องกรอกโดเมนหรือ IP",
+      },
     },
   },
   {
