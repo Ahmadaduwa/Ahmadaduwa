@@ -50,7 +50,7 @@ function execute(raw: string, actions: TerminalActions): Line[] | null {
         "projects          งานที่สร้าง",
         "toolbox | path    เครื่องมือ / เส้นทาง",
         "open <name>       เปิดลิงก์",
-        "  github htb facebook redpilot php2shell email",
+        `  ${Object.keys(OPEN).join(" ")}`,
         "theme             สลับ dark / light",
         "palette           เปิดเมนูค้นหา (Ctrl K)",
         "contact · clear",

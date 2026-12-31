@@ -5,7 +5,11 @@ export const EMAIL = "adu27747g@gmail.com"
 export const LINKS = {
   github: { label: "GitHub", href: "https://github.com/Ahmadaduwa" },
   htb: { label: "HackTheBox", href: "https://app.hackthebox.com/users/1704621" },
-  facebook: { label: "Facebook", href: "https://www.facebook.com/amadaduwa.daoh.1" },
+  facebook: { label: "Facebook", href: "https://www.facebook.com/wa.securedev/" },
+  tiktok: { label: "TikTok", href: "https://www.tiktok.com/@wa.securedev" },
+  instagram: { label: "Instagram", href: "https://www.instagram.com/wa.securedev/" },
+  youtube: { label: "YouTube", href: "https://www.youtube.com/@wa.securedev" },
+  fastwork: { label: "Fastwork", href: "https://fastwork.com/user/wa.securedev" },
   redpilot: { label: "RedPilot", href: "https://redpilot.kat4na.com/" },
   php2shell: { label: "PHP2Shell Scanner", href: "https://php2shell-scaner.kat4na.com/" },
 } as const
