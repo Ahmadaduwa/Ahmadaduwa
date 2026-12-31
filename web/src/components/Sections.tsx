@@ -190,7 +190,10 @@ export function Toolbox() {
               data-reveal
               onPointerMove={spotlight}
             >
-              <h3>{group.name}</h3>
+              <h3>
+                {group.name}
+                <span className="tool-count">{group.tools.length}</span>
+              </h3>
               <ul className="chips">
                 {group.tools.map(([name, usedIn]) => (
                   <ToolChip key={name} name={name} usedIn={usedIn} />
@@ -251,7 +254,7 @@ export function Path({ open }: { open: OpenShots }) {
                               aria-label={`ดูหลักฐาน: ${item.title}`}
                               onClick={() => open([item.cert!])}
                             >
-                              {item.proofLabel ?? "cert"}
+                              {item.proofLabel ?? "หลักฐาน"}
                             </button>
                           )}
                         </p>
@@ -264,7 +267,7 @@ export function Path({ open }: { open: OpenShots }) {
           })}
         </div>
 
-        <h3 className="sub">Field photos</h3>
+        <h3 className="sub">ภาพจากกิจกรรม <small>Field photos</small></h3>
         <div className="mosaic">
           {PHOTOS.map((photo, i) => (
             <button
@@ -286,7 +289,7 @@ export function Path({ open }: { open: OpenShots }) {
 
         <div className="sub sub-row">
           <h3>
-            Certificates <small>กดเพื่อขยาย</small>
+            ใบประกาศ <small>Certificates · กดเพื่อขยาย</small>
           </h3>
           <div className="rail-nav">
             <button type="button" aria-label="เลื่อนไปก่อนหน้า" onClick={() => slide(-1)}>

@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     status: "Live · PHP webshell exposure scanner",
     title: "PHP2Shell Scanner",
     summary: "สแกนเว็บ PHP หา webshell exposure และ misconfiguration เช่น upload progress, session poisoning, LFI และ unserialize พร้อมหลักฐานตรวจสอบย้อนหลัง",
-    metrics: [["layers", "3"], ["chains", "A–E"], ["report", "evidence SHA-256"]],
+    metrics: [["layers", "3"], ["chains", "A–E"], ["evidence", "SHA-256"]],
     role: "ผู้พัฒนา scanner และ console",
     brief: [
       ["ปัญหา", "ช่องโหว่ PHP หลายแบบต้องใช้หลายขั้นตอนร่วมกัน (upload → session → LFI) ทำให้ scanner ทั่วไปมองข้ามหรือฟ้อง false positive"],

@@ -107,11 +107,11 @@ function Site() {
                 และอธิบายให้คนที่ไม่ใช่สาย security เข้าใจได้ว่ามันสำคัญยังไง
               </p>
               <div className="actions">
-                <a className="btn btn-primary" href="#contact">
-                  ติดต่อ →
+                <a className="btn btn-primary" href="#projects">
+                  ดู projects →
                 </a>
-                <a className="btn" href="#projects">
-                  ดู projects
+                <a className="btn" href="#contact">
+                  ติดต่อ
                 </a>
                 <a className="btn btn-ghost" href={LINKS.github.href} rel="noopener">
                   GitHub ↗
