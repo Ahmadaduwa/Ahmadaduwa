@@ -68,8 +68,8 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 ---
 
 ## 🛠️ Skills & Tools
-- Languages: **Python**, **JavaScript / TypeScript**, **C / C++**, **Dart**, C#, PHP
-- Security: penetration testing labs, CTFs, OverTheWire (Bandit)
+- Languages: **Python**, **JavaScript / TypeScript**, **Go**, **Rust**, **C / C++**, **C#**, **Dart**, PHP, Bash
+- Security: **Burp Suite**, **Metasploit (msfconsole)**, **Nmap**, Hydra, smbclient, penetration testing labs, CTFs, OverTheWire (Bandit)
 - Web & Backend: Node.js (Express), React, FastAPI, ASP.NET Core MVC, Laravel, PostgreSQL, Prisma, Redis, Docker Compose
 - Mobile: Flutter, React Native
 - ML / Computer Vision: PyTorch, TensorFlow/Keras, scikit-learn, YOLO, transfer learning, anomaly detection, time-series models (LSTM, TCN)

@@ -21,5 +21,9 @@ Every image used by the site, and the file in `ref/` it came from. PDFs were ren
 | `paper/ieee-icst-2025.png` | `ref/Screenshot 2026-10-03 114414.png` |
 | `projects/drone-detection.jpg` | `final_result.jpg` in github.com/Ahmadaduwa/tesa2025 |
 | `projects/durian-leaves.jpg` | top row of `output.png` in github.com/Ahmadaduwa/durianLeafDisease |
+| `projects/redpilot.jpg` | live screenshot of https://redpilot.kat4na.com/ |
+| `projects/php2shell.jpg` | live screenshot of https://php2shell-scaner.kat4na.com/ |
+| `events/asean-starquest-2026.jpg` | `/var/www/html/share/รายงาน/images/image copy 5.png` |
+| `og/og-card.jpg` | generated 1200×630 Open Graph card |
 
 `thumbs/` holds 760px copies of the images above, generated for the page grids; the lightbox opens the full-size file.
