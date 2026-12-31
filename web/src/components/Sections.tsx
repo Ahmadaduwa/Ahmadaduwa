@@ -329,7 +329,7 @@ export function Contact({ copyEmail }: { copyEmail: () => void }) {
         <div className="cta" data-reveal>
           <p className="eyebrow">04 / contact</p>
           <h2>มีระบบอยากให้ช่วยดู?</h2>
-          <p>หรืออยากคุยเรื่อง security, CTF และงานวิจัย — ส่งข้อความมาได้เลย</p>
+          <p>หรืออยากจ้างผมสร้างอะไรสักอย่าง — ส่งข้อความมาได้เลย</p>
           <div className="mail-row">
             <a className="mail" href={`mailto:${EMAIL}`}>
               {EMAIL}
