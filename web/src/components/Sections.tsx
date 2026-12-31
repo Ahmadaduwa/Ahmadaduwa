@@ -3,7 +3,7 @@ import { useMemo, useRef, useState, type PointerEvent } from "react"
 import { CountUp, Img, SectionHead, Seg, SoWhat } from "@/components/Shared"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import {
-  CERTS, EMAIL, KINDS, LINKS, PATH, PHOTOS, PROJECTS, REPORTS, STATS, TOOLBOX,
+  CERTS, EMAIL, KINDS, LINKS, PATH, PHOTOS, PROJECTS, STATS, TOOLBOX,
   type Kind, type Project, type Shot,
 } from "@/data"
 import { prefersReducedMotion, spotlight } from "@/lib/hooks"
@@ -23,74 +23,6 @@ export function Stats() {
         </li>
       ))}
     </ul>
-  )
-}
-
-export function Writeups({ explain, setExplain }: { explain: boolean; setExplain: (on: boolean) => void }) {
-  return (
-    <section className="section" id="writeups">
-      <div className="wrap">
-        <SectionHead
-          index="01"
-          id="writeups"
-          title="เจาะแล้วเขียนเป็นรายงาน"
-          note="งานใน lab ที่เล่าให้ครบ: ทำอะไรตามลำดับ ใช้เครื่องมืออะไร และช่องโหว่นั้นกระทบอะไร"
-        />
-        <Seg
-          label="ระดับคำอธิบาย"
-          value={explain ? "plain" : "tech"}
-          options={[
-            { id: "tech", label: "Technical" },
-            { id: "plain", label: "อธิบายแบบคนทั่วไป" },
-          ]}
-          onChange={(mode) => setExplain(mode === "plain")}
-        />
-        <div className={explain ? "reports plain" : "reports"}>
-          {REPORTS.map((report) => (
-            <article
-              key={report.href}
-              className={`report spot sev-${report.severity}`}
-              data-reveal
-              onPointerMove={spotlight}
-            >
-              <header>
-                <span className="badge">{report.level}</span>
-                <span className="report-meta">{report.meta}</span>
-              </header>
-              <h3>
-                <a href={report.href} rel="noopener">
-                  {report.title}
-                  <span className="sr-only"> — ระดับ {report.level}</span>
-                </a>
-              </h3>
-              <ol className="chain">
-                {report.chain.map(([step, tech, plain]) => (
-                  <li key={step}>
-                    <b>{step}</b>
-                    {explain ? plain : tech}
-                  </li>
-                ))}
-              </ol>
-              <p className="impact">{report.impact}</p>
-              <footer>
-                <ul className="chips">
-                  {report.tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-                <span className="more" aria-hidden="true">
-                  อ่านรายงาน ↗
-                </span>
-              </footer>
-            </article>
-          ))}
-        </div>
-        <SoWhat>
-          ทั้งสาม lab ไม่มีช่องโหว่ล้ำ ๆ เลย — มีแค่รหัสผ่านที่ใช้ซ้ำ ไฟล์ที่ลืมลบ และสิทธิ์ที่ให้เกิน
-          ซึ่งเป็นสิ่งที่องค์กรจริงแก้ได้โดยไม่ต้องซื้ออะไรเพิ่ม
-        </SoWhat>
-      </div>
-    </section>
   )
 }
 
@@ -190,7 +122,7 @@ export function Projects({ open }: { open: OpenShots }) {
     <section className="section" id="projects">
       <div className="wrap">
         <SectionHead
-          index="02"
+          index="01"
           id="projects"
           title="ระบบที่สร้างเองกับมือ"
           note="ตั้งแต่เซ็นเซอร์ถึง dashboard แต่ละงานบอกว่าปัญหาคืออะไร ผมทำส่วนไหน และได้ผลอะไร"
@@ -245,7 +177,7 @@ export function Toolbox() {
     <section className="section" id="toolbox">
       <div className="wrap">
         <SectionHead
-          index="03"
+          index="02"
           id="toolbox"
           title="เครื่องมือที่ใช้จริง"
           note="ชี้หรือแตะที่ชื่อ เพื่อดูว่าใช้ในงานไหน"
@@ -284,7 +216,7 @@ export function Path({ open }: { open: OpenShots }) {
   return (
     <section className="section" id="path">
       <div className="wrap">
-        <SectionHead index="04" id="path" title="เส้นทางที่ผ่านมา" note="ทุกบรรทัดกดดูหลักฐานได้" />
+        <SectionHead index="03" id="path" title="เส้นทางที่ผ่านมา" note="ทุกบรรทัดกดดูหลักฐานได้" />
         <Seg label="กรองเส้นทาง" value={kind} options={KINDS} onChange={setKind} />
 
         <div className="years">
@@ -392,7 +324,7 @@ export function Contact({ copyEmail }: { copyEmail: () => void }) {
     <section className="section section-last" id="contact">
       <div className="wrap">
         <div className="cta" data-reveal>
-          <p className="eyebrow">05 / contact</p>
+          <p className="eyebrow">04 / contact</p>
           <h2>มีระบบอยากให้ช่วยดู?</h2>
           <p>หรืออยากคุยเรื่อง security, CTF และงานวิจัย — ส่งข้อความมาได้เลย</p>
           <div className="mail-row">

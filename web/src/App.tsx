@@ -2,7 +2,7 @@ import { Component, useCallback, useEffect, useRef, useState, type ReactNode } f
 import { Toaster, toast } from "sonner"
 
 import { Lightbox, Palette, rememberFocus, type LightboxState } from "@/components/Overlays"
-import { Contact, Path, Projects, Stats, Toolbox, Writeups } from "@/components/Sections"
+import { Contact, Path, Projects, Stats, Toolbox } from "@/components/Sections"
 import { Terminal } from "@/components/Terminal"
 import { EMAIL, LINKS, SECTIONS, type SectionId, type Shot } from "@/data"
 import {
@@ -31,7 +31,6 @@ async function copyEmail() {
 
 function Site() {
   const { theme, setTheme, toggle: toggleTheme } = useTheme()
-  const [explain, setExplain] = useState(false)
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
   const [palette, setPaletteOpen] = useState(false)
   const lightboxOpener = useRef<HTMLElement | null>(null)
@@ -52,7 +51,7 @@ function Site() {
 
   return (
     <>
-      <a className="skip" href="#writeups">
+      <a className="skip" href="#projects">
         ข้ามไปที่เนื้อหา
       </a>
       <div className="progress" ref={progress} aria-hidden="true" />
@@ -111,8 +110,8 @@ function Site() {
                 <a className="btn btn-primary" href="#contact">
                   ติดต่อ →
                 </a>
-                <a className="btn" href="#writeups">
-                  ดู writeups
+                <a className="btn" href="#projects">
+                  ดู projects
                 </a>
                 <a className="btn btn-ghost" href={LINKS.github.href} rel="noopener">
                   GitHub ↗
@@ -123,8 +122,6 @@ function Site() {
               go={go}
               theme={theme}
               setTheme={setTheme}
-              explain={explain}
-              setExplain={setExplain}
               openPalette={() => setPalette(true)}
             />
           </div>
@@ -133,7 +130,6 @@ function Site() {
           </div>
         </section>
 
-        <Writeups explain={explain} setExplain={setExplain} />
         <Projects open={open} />
         <Toolbox />
         <Path open={open} />
@@ -155,10 +151,6 @@ function Site() {
         actions={{
           go,
           toggleTheme,
-          toggleExplain: () => {
-            setExplain((on) => !on)
-            go("writeups")
-          },
           copyEmail,
         }}
       />

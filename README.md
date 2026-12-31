@@ -8,12 +8,11 @@ I like turning real-world problems into working, maintainable systems — and th
 - 🚩 **Winner — Mini CTF**, NCSA CTF Boot Camp 2025
 - 🧩 **Web Challenge Author — ASEAN StarQuest CTF 2026** (10 Web challenges)
 - 🌐 Live products: [RedPilot](https://redpilot.kat4na.com/) · [PHP2Shell Scanner](https://php2shell-scaner.kat4na.com/)
-- ✍️ I write penetration testing lab write-ups on [Medium](https://medium.com/@adu27747g)
 
 ---
 
 ## 🎯 Current Focus
-- **Offensive security:** penetration testing, CTFs, and lab write-ups (network services, Windows attack chains)
+- **Offensive security:** penetration testing, CTFs, and security tooling (web security, threat intelligence, network services)
 - AIoT solutions (edge inference, LoRaWAN/MQTT, data pipelines)
 - Backend & full-stack web apps (Node.js, React, PostgreSQL)
 - **Career goal:** **Penetration Testing / Red Teaming**
@@ -108,16 +107,8 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 
 ---
 
-## ✍️ Writing
-Lab write-ups on [Medium](https://medium.com/@adu27747g), including:
-- Lab Write-up: Attacking Common Services (Hard) — an end-to-end Windows penetration testing attack chain
-- Lab Write-up: Attacking Common Services (Medium)
-
----
-
 ## 📫 Connect
 - Email: adu27747g@gmail.com
-- Medium: [@adu27747g](https://medium.com/@adu27747g)
 - GitHub: [Ahmadaduwa](https://github.com/Ahmadaduwa)
 
 ---

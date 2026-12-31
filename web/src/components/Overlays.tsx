@@ -87,12 +87,10 @@ export function Lightbox({
 export interface PaletteActions {
   go: (id: SectionId) => void
   toggleTheme: () => void
-  toggleExplain: () => void
   copyEmail: () => void
 }
 
 const SECTION_LABELS: [SectionId, string][] = [
-  ["writeups", "Writeups — รายงาน pentest"],
   ["projects", "Projects — งานที่สร้าง"],
   ["toolbox", "Toolbox — เครื่องมือ"],
   ["path", "Path — เส้นทาง"],
@@ -160,9 +158,6 @@ export function Palette({
               <Command.Group heading="ทำ">
                 <Command.Item value="theme dark light สลับธีม" onSelect={pick(actions.toggleTheme)}>
                   สลับธีม dark / light
-                </Command.Item>
-                <Command.Item value="explain technical อธิบายแบบคนทั่วไป" onSelect={pick(actions.toggleExplain)}>
-                  สลับคำอธิบาย write-up
                 </Command.Item>
                 <Command.Item value={`copy email คัดลอกอีเมล ${EMAIL}`} onSelect={pick(actions.copyEmail)}>
                   คัดลอกอีเมล <small>{EMAIL}</small>

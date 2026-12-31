@@ -5,7 +5,6 @@ export const EMAIL = "adu27747g@gmail.com"
 export const LINKS = {
   github: { label: "GitHub", href: "https://github.com/Ahmadaduwa" },
   htb: { label: "HackTheBox", href: "https://app.hackthebox.com/users/1704621" },
-  medium: { label: "Medium", href: "https://medium.com/@adu27747g" },
   facebook: { label: "Facebook", href: "https://www.facebook.com/amadaduwa.daoh.1" },
   redpilot: { label: "RedPilot", href: "https://redpilot.kat4na.com/" },
   php2shell: { label: "PHP2Shell Scanner", href: "https://php2shell-scaner.kat4na.com/" },
@@ -13,7 +12,7 @@ export const LINKS = {
 
 export type LinkKey = keyof typeof LINKS
 
-export const SECTIONS = ["writeups", "projects", "toolbox", "path", "contact"] as const
+export const SECTIONS = ["projects", "toolbox", "path", "contact"] as const
 
 export type SectionId = (typeof SECTIONS)[number]
 
@@ -29,70 +28,8 @@ export const ABOUT: [string, string][] = [
 export const STATS = [
   { value: "01", count: 1, title: "IEEE paper", note: "ICST 2025 · co-author" },
   { value: "1st", count: null, title: "Mini CTF", note: "NCSA CTF Boot Camp 2025" },
-  { value: "03", count: 3, title: "Pentest write-ups", note: "HTB Academy · Medium" },
+  { value: "10", count: 10, title: "Web challenges", note: "ASEAN StarQuest CTF 2026" },
   { value: "02", count: 2, title: "Internships", note: "Nightbears · Armstrong Techs" },
-]
-
-export type Severity = "high" | "medium" | "low"
-
-export interface Report {
-  level: string
-  severity: Severity
-  meta: string
-  title: string
-  href: string
-  /** [step name, technical wording, plain-language wording] */
-  chain: [string, string, string][]
-  impact: string
-  tools: string[]
-}
-
-export const REPORTS: Report[] = [
-  {
-    level: "Hard",
-    severity: "high",
-    meta: "2026-10-01 · Windows",
-    title: "Attacking Common Services",
-    href: "https://medium.com/@adu27747g/lab-write-up-attacking-common-services-hard-diffuculti-fe506c1847c6",
-    chain: [
-      ["recon", "Nmap หา service ที่เปิดอยู่", "สำรวจว่าเครื่องนี้เปิดประตูไว้กี่บาน"],
-      ["enumerate", "SMB share + credential spraying", "เจอโฟลเดอร์แชร์ที่ไม่ล็อก แล้วลองรหัสที่ได้กับทุกบัญชี"],
-      ["escalate", "MSSQL linked server → sysadmin", "ฐานข้อมูลตัวหนึ่งเชื่อมกับอีกตัวที่ให้สิทธิ์ผู้ดูแล จึงยืมสิทธิ์นั้นมาใช้"],
-      ["execute", "xp_cmdshell → NT AUTHORITY\\SYSTEM", "ใช้ฐานข้อมูลสั่งงานเครื่องโดยตรง จนได้สิทธิ์สูงสุดของ Windows"],
-    ],
-    impact: "จากโฟลเดอร์แชร์ที่ใครก็เปิดได้ ไปจบที่สิทธิ์สูงสุดของเครื่อง เพราะรหัสผ่านถูกใช้ซ้ำและฐานข้อมูลให้สิทธิ์เกินจำเป็น",
-    tools: ["Nmap", "smbclient", "Hydra", "MSSQL"],
-  },
-  {
-    level: "Medium",
-    severity: "medium",
-    meta: "2026-09-27 · Linux",
-    title: "Attacking Common Services",
-    href: "https://medium.com/@adu27747g/lab-write-up-attacking-common-services-medium-difficulty-bed1e3e0b681",
-    chain: [
-      ["recon", "Nmap ครบทุกพอร์ต", "สำรวจทุกประตู ไม่ใช่แค่ประตูที่คนใช้บ่อย"],
-      ["enumerate", "ไล่ดู service ทีละตัว", "ดูทีละบริการว่าเปิดให้ทำอะไรได้บ้าง"],
-      ["exploit", "brute force ด้วย password list ที่เจอในระบบ", "เจอรายการรหัสผ่านในระบบ แล้วไล่ลองจนเข้าได้"],
-      ["loot", "เข้า FTP อ่าน flag", "เข้าไปหยิบไฟล์เป้าหมายออกมา"],
-    ],
-    impact: "ผู้ใช้คนเดียวใช้รหัสเดียวกับ 3 service หลุดที่เดียวจึงหลุดทั้งหมด — และถ้าสแกนแค่ 1,000 พอร์ตแรกจะมองไม่เห็น service ที่ซ่อนอยู่เลย",
-    tools: ["Nmap", "FTP", "POP3", "Brute force"],
-  },
-  {
-    level: "Easy",
-    severity: "low",
-    meta: "2026-09-26 · ภาษาไทย",
-    title: "Attacking Common Services",
-    href: "https://medium.com/@adu27747g/attacking-common-services-easy-htb-2de9e039f353",
-    chain: [
-      ["recon", "Nmap", "สำรวจว่าเครื่องเปิดบริการอะไรบ้าง"],
-      ["enumerate", "หารายชื่อ user", "หาว่ามีบัญชีผู้ใช้ชื่ออะไร"],
-      ["exploit", "brute force รหัสผ่าน → FTP", "เดารหัสผ่านจนเข้าบริการรับส่งไฟล์ได้"],
-      ["pivot", "MariaDB เขียน web shell", "ใช้ฐานข้อมูลวางไฟล์คำสั่งไว้ในเว็บ แล้วสั่งงานผ่านหน้าเว็บ"],
-    ],
-    impact: "ฐานข้อมูลที่เขียนไฟล์ลงโฟลเดอร์ของเว็บได้ เท่ากับสั่งรันคำสั่งบนเครื่องได้ — รหัสผ่านอ่อนตัวเดียวจึงกลายเป็นการยึดเว็บทั้งตัว",
-    tools: ["Nmap", "FTP", "MariaDB", "Web shell"],
-  },
 ]
 
 export interface Shot {
@@ -287,12 +224,12 @@ export const TOOLBOX: { name: string; hot?: boolean; tools: [string, string][] }
     name: "Offensive",
     hot: true,
     tools: [
-      ["Nmap", "write-up ทั้ง 3 เรื่อง"],
-      ["Hydra", "write-up ระดับ Hard"],
-      ["smbclient", "write-up ระดับ Hard"],
-      ["MSSQL / xp_cmdshell", "write-up ระดับ Hard"],
-      ["FTP · POP3 · SMB", "write-up ทั้ง 3 เรื่อง"],
-      ["Web shell", "write-up ระดับ Easy"],
+      ["Nmap", "recon ใน lab และ CTF"],
+      ["Hydra", "lab · brute force"],
+      ["smbclient", "lab · SMB enumeration"],
+      ["MSSQL / xp_cmdshell", "lab · privilege escalation"],
+      ["FTP · POP3 · SMB", "lab · common services"],
+      ["Web shell", "lab · web exploitation"],
       ["Kali Linux", "เครื่องที่ใช้ทำ lab ทุกเรื่อง"],
     ],
   },

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react"
 
-import { ABOUT, EMAIL, LINKS, PROJECTS, REPORTS, SECTIONS, TOOLBOX, type LinkKey, type SectionId } from "@/data"
+import { ABOUT, EMAIL, LINKS, PROJECTS, SECTIONS, TOOLBOX, type LinkKey, type SectionId } from "@/data"
 import type { Theme } from "@/lib/hooks"
 
 type Line =
@@ -11,12 +11,10 @@ export interface TerminalActions {
   go: (id: SectionId) => void
   theme: Theme
   setTheme: (theme: Theme) => void
-  explain: boolean
-  setExplain: (on: boolean) => void
   openPalette: () => void
 }
 
-const CHIPS = ["help", "whoami", "writeups", "projects", "explain", "contact"]
+const CHIPS = ["help", "whoami", "projects", "toolbox", "path", "contact"]
 const OPEN: Record<string, string> = {
   ...Object.fromEntries(Object.entries(LINKS).map(([key, link]) => [key, link.href])),
   email: `mailto:${EMAIL}`,
@@ -32,8 +30,6 @@ function execute(raw: string, actions: TerminalActions): Line[] | null {
   const out = (text: string): Line => ({ kind: "out", text })
 
   const sections: Record<SectionId, () => Line[]> = {
-    writeups: () =>
-      REPORTS.map((r): Line => ({ kind: "link", text: `[${r.level}] ${r.title}`, href: r.href })),
     projects: () => PROJECTS.map((p, i) => out(`${i + 1}. ${p.title}`)),
     toolbox: () => TOOLBOX.map((group) => out(`${group.name}: ${group.tools.map(([tool]) => tool).join(", ")}`)),
     path: () => [out("ไปที่เส้นทาง 2024 → 2027")],
@@ -51,12 +47,10 @@ function execute(raw: string, actions: TerminalActions): Line[] | null {
         "whoami            ผมคือใคร",
         "ls                ดูว่ามีอะไรในเว็บนี้",
         "cat about.yml     ข้อมูลย่อ",
-        "writeups          รายงาน pentest",
         "projects          งานที่สร้าง",
         "toolbox | path    เครื่องมือ / เส้นทาง",
-        "explain           สลับคำอธิบายแบบคนทั่วไป",
         "open <name>       เปิดลิงก์",
-        "  github htb medium facebook email",
+        "  github htb facebook redpilot php2shell email",
         "theme             สลับ dark / light",
         "palette           เปิดเมนูค้นหา (Ctrl K)",
         "contact · clear",
@@ -82,12 +76,6 @@ function execute(raw: string, actions: TerminalActions): Line[] | null {
       actions.setTheme(next)
       return [{ kind: "ok", text: `theme: ${next}` }]
     }
-    case "explain": {
-      const next = !actions.explain
-      actions.setExplain(next)
-      actions.go("writeups")
-      return [{ kind: "ok", text: next ? "writeups: อธิบายแบบคนทั่วไป" : "writeups: technical" }]
-    }
     case "palette":
       actions.openPalette()
       return [{ kind: "ok", text: "เปิดเมนูค้นหา" }]
@@ -101,7 +89,7 @@ function execute(raw: string, actions: TerminalActions): Line[] | null {
 }
 
 const COMMAND_NAMES = [
-  "help", "whoami", "ls", "cat", "cd", "open", "theme", "explain", "palette", "clear", ...SECTIONS,
+  "help", "whoami", "ls", "cat", "cd", "open", "theme", "palette", "clear", ...SECTIONS,
 ]
 
 export function Terminal(actions: TerminalActions) {
