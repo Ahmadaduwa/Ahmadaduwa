@@ -6,6 +6,8 @@ I like turning real-world problems into working, maintainable systems — and th
 - 🏢 Currently an **Intern (Cooperative Education)** at [Armstrong Techs](https://www.armstrongtechs.com/)
 - 📄 Co-author of an **IEEE** paper on a LoRaWAN-based landslide early warning system
 - 🚩 **Winner — Mini CTF**, NCSA CTF Boot Camp 2025
+- 🧩 **Web Challenge Author — ASEAN StarQuest CTF 2026** (10 Web challenges)
+- 🌐 Live products: [RedPilot](https://redpilot.kat4na.com/) · [PHP2Shell Scanner](https://php2shell-scaner.kat4na.com/)
 - ✍️ I write penetration testing lab write-ups on [Medium](https://medium.com/@adu27747g)
 
 ---
@@ -42,6 +44,7 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 ## 🏆 Competitions & Activities
 | Year | Event | Result |
 | --- | --- | --- |
+| 2026 | **ASEAN StarQuest CTF 2026** | **Web Challenge Author** — authored 10 Web challenges |
 | 2026 | **NCSA x CISCO CTF 2026** — NCSA CTF Thailand Tournament (team *MaiMeName67*) | Participant |
 | 2025 | **TESA Top Gun Rally 2025** — "Defense Innovations", Chulachomklao Royal Military Academy | Participant |
 | 2025 | **Mini CTF** — NCSA CTF Boot Camp, Hat Yai (team *กองกำลังแฮกเกอร์*) | 🥇 Winner |
@@ -99,6 +102,8 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 - [WuFreshyAward](https://github.com/Ahmadaduwa/WuFreshyAward) — Laravel web app
 
 ### 🔐 Security
+- **[RedPilot](https://redpilot.kat4na.com/)** — live threat-intelligence platform for pentesters: CVE, Exploit/PoC, Threat Pulse, Google Dorks, GTFOBins/LOLBAS with web console, CLI, API, and MCP server for AI agents
+- **[PHP2Shell Scanner](https://php2shell-scaner.kat4na.com/)** — live PHP webshell exposure scanner: 3-layer recon/analysis/bounded verification for upload-progress, session poisoning, LFI and unserialize misconfigurations with evidence reports
 - [BanditOverTheWire](https://github.com/Ahmadaduwa/BanditOverTheWire) — walkthrough of OverTheWire Bandit (levels 0–33) with a report and screenshot per level
 
 ---

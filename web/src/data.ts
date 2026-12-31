@@ -7,6 +7,8 @@ export const LINKS = {
   htb: { label: "HackTheBox", href: "https://app.hackthebox.com/users/1704621" },
   medium: { label: "Medium", href: "https://medium.com/@adu27747g" },
   facebook: { label: "Facebook", href: "https://www.facebook.com/amadaduwa.daoh.1" },
+  redpilot: { label: "RedPilot", href: "https://redpilot.kat4na.com/" },
+  php2shell: { label: "PHP2Shell Scanner", href: "https://php2shell-scaner.kat4na.com/" },
 } as const
 
 export type LinkKey = keyof typeof LINKS
@@ -144,6 +146,56 @@ export const PROJECTS: Project[] = [
         full: "assets/img/paper/ieee-icst-2025.png",
         alt: "หน้า IEEE Xplore ของ paper A LoRaWAN-based Landslide Early Warning System using Unsupervised AI แสดงชื่อผู้เขียนและบทคัดย่อ",
       },
+    },
+  },
+  {
+    id: "redpilot",
+    status: "Live · Threat intelligence platform",
+    title: "RedPilot",
+    summary: "แพลตฟอร์ม threat intelligence สำหรับ pentester — ค้นหา CVE, Exploit/PoC, Threat Pulse, Google Dorks และ GTFOBins/LOLBAS พร้อม CLI, API และ MCP ให้ AI เรียกใช้ได้",
+    metrics: [["datasets", "5"], ["access", "Web · CLI · API · MCP"], ["role", "builder"]],
+    role: "ผู้พัฒนาแพลตฟอร์มและ CLI",
+    brief: [
+      ["ปัญหา", "ข้อมูลช่องโหว่กระจายอยู่หลายแหล่ง ทั้ง CVE, Exploit, KEV, EPSS, Threat Pulse และคำสั่ง LOTL ทำให้ triage ช้าและยากต่อการอ้างอิง"],
+      ["วิธีทำ", "รวมข้อมูลเป็นชุดเดียว ให้ค้นหาแบบ parallel, ออก JSON/SARIF สำหรับ CI/CD และเปิด MCP server ให้ AI agent เรียกใช้ได้โดยตรง"],
+      ["ผลลัพธ์", "ใช้งานได้จริงที่ redpilot.kat4na.com — มีทั้งเว็บ console, CLI และ MCP สำหรับงาน pentest และ threat intelligence"],
+    ],
+    tags: ["Threat Intelligence", "CVE", "Exploit", "MCP", "Go", "Next.js"],
+    links: [{ label: "Live", href: "https://redpilot.kat4na.com/" }],
+    art: {
+      kind: "tree",
+      root: "redpilot triage CVE-2021-44228",
+      rows: [
+        ["├─ CVE detail ", "CVSS · EPSS · KEV"],
+        ["├─ exploits   ", "public PoCs"],
+        ["├─ threat     ", "pulses in the wild"],
+        ["└─ output     ", "table · JSON · SARIF"],
+      ],
+    },
+  },
+  {
+    id: "php2shell-scanner",
+    status: "Live · PHP webshell exposure scanner",
+    title: "PHP2Shell Scanner",
+    summary: "สแกนเว็บ PHP หา webshell exposure และ misconfiguration เช่น upload progress, session poisoning, LFI และ unserialize พร้อมหลักฐานตรวจสอบย้อนหลัง",
+    metrics: [["layers", "3"], ["chains", "A–E"], ["report", "evidence SHA-256"]],
+    role: "ผู้พัฒนา scanner และ console",
+    brief: [
+      ["ปัญหา", "ช่องโหว่ PHP หลายแบบต้องใช้หลายขั้นตอนร่วมกัน (upload → session → LFI) ทำให้ scanner ทั่วไปมองข้ามหรือฟ้อง false positive"],
+      ["วิธีทำ", "ออกแบบ 3 ชั้น: passive recon, behavioral analysis และ bounded verification พร้อม crawler ที่หา upload endpoints และ read-back sinks และเก็บ evidence hash"],
+      ["ผลลัพธ์", "ใช้งานได้ที่ php2shell-scaner.kat4na.com — สแกนเป้าหมาย พร้อมรายงานผลแยก confirmed/suspicious และหลักฐานประกอบ"],
+    ],
+    tags: ["Web Security", "PHP", "Scanner", "Go", "Next.js", "Docker"],
+    links: [{ label: "Live", href: "https://php2shell-scaner.kat4na.com/" }],
+    art: {
+      kind: "tree",
+      root: "php2shell scan https://target",
+      rows: [
+        ["├─ recon      ", "PHP version · upload_progress"],
+        ["├─ analyze    ", "session · LFI · unserialize"],
+        ["├─ verify     ", "bounded canary proof"],
+        ["└─ report     ", "verdict · evidence SHA-256"],
+      ],
     },
   },
   {
@@ -312,6 +364,14 @@ export interface PathItem {
 const cert = (file: string, alt: string): Shot => ({ full: `assets/img/certs/${file}.jpg`, alt })
 
 export const PATH: PathItem[] = [
+  {
+    year: 2026,
+    when: "2026",
+    kind: "security",
+    title: "ASEAN StarQuest CTF 2026 — Web Challenge Author",
+    note: "ออกแบบและเขียนโจทย์ Web 10 ข้อสำหรับการแข่งขัน",
+    hot: true,
+  },
   {
     year: 2026,
     when: "ก.ย. 2026 – เม.ย. 2027",
