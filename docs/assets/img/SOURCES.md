@@ -24,6 +24,7 @@ Every image used by the site, and the file in `ref/` it came from. PDFs were ren
 | `projects/redpilot.jpg` | live screenshot of https://redpilot.kat4na.com/ |
 | `projects/php2shell.jpg` | live screenshot of https://php2shell-scaner.kat4na.com/ |
 | `projects/student-capture.jpg` | live screenshot of the students console (student names/IDs masked and camera feeds hidden for PDPA) |
+| `projects/stw-teachercheck.jpg` | `/var/www/html/share/Screenshot 2026-12-31 163657.png` (teacher names, school name and chat names masked; composed 1440×900 cover) |
 | `events/asean-starquest-2026.jpg` | `/var/www/html/share/รายงาน/images/image copy 5.png` |
 | `og/og-card.jpg` | generated 1200×630 Open Graph card |
 

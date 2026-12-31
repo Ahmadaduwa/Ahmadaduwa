@@ -70,6 +70,7 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 ## 🛠️ Skills & Tools
 - Languages: **Python**, **JavaScript / TypeScript**, **Go**, **Rust**, **C / C++**, **C#**, **Dart**, PHP, Bash
 - Security: **Burp Suite**, **Metasploit (msfconsole)**, **Nmap**, Hydra, smbclient, penetration testing labs, CTFs, OverTheWire (Bandit)
+- Automation / integrations: Telegram Bot API (long polling), SQL Server (T-SQL), Excel report generation
 - Web & Backend: Node.js (Express), React, FastAPI, ASP.NET Core MVC, Laravel, PostgreSQL, Prisma, Redis, Docker Compose
 - Mobile: Flutter, React Native
 - ML / Computer Vision: PyTorch, TensorFlow/Keras, scikit-learn, YOLO, transfer learning, anomaly detection, time-series models (LSTM, TCN)
@@ -105,6 +106,7 @@ A low-cost, low-power IoT system for real-time landslide monitoring: sensor node
 - **[PHP2Shell Scanner](https://php2shell-scaner.kat4na.com/)** — live PHP webshell exposure scanner: 3-layer recon/analysis/bounded verification for upload-progress, session poisoning, LFI and unserialize misconfigurations with evidence reports
 - [BanditOverTheWire](https://github.com/Ahmadaduwa/BanditOverTheWire) — walkthrough of OverTheWire Bandit (levels 0–33) with a report and screenshot per level
 - **Student Capture — Gate Attendance** — edge-AI facial-recognition attendance console (real school gate deployment): InsightFace ArcFace on CUDA, Rust backend, Next.js, PostgreSQL 18 + pgvector, Redis, Nginx gateway with CSP nonce/rate-limit; no face images stored (PDPA)
+- **STW_TeacherCheck (hip-4.0-notify)** — private school deployment: Go 1.20 standalone on Windows 7 x86 reading HIP 4.0 SQL Server (read-only), realtime fingerprint scan alerts + 09:00/18:00 Telegram summaries, retry queue, daily Excel reports (30-day retention), local web dashboard, zero inbound ports
 
 ---
 

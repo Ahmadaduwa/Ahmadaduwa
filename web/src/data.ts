@@ -163,6 +163,31 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "stw-teachercheck",
+    status: "Production · Fingerprint attendance → Telegram",
+    title: "STW_TeacherCheck — Teacher Attendance Reporter",
+    summary: "ระบบสรุปเวลาเข้า-ออกงานของคุณครูจากเครื่องสแกนลายนิ้วมือ/ใบหน้า (HIP Premium Time / HIP TIME 4.0 SQL Server) ส่งเข้า Telegram แบบ realtime และสรุปอัตโนมัติรอบเช้า 09:00 / เย็น 18:00",
+    metrics: [["platform", "Win 7 x86"], ["realtime", "10 s poll"], ["excel", "30 days"]],
+    role: "พัฒนาทั้งระบบ — Go 1.20, SQL Server reader, Telegram Bot, Web Dashboard และ Excel exporter",
+    brief: [
+      ["ปัญหา", "โรงเรียนใช้โปรแกรม HIP บน Windows 7 32-bit เก็บเวลาเข้า-ออกงานครูใน SQL Server แต่ผู้บริหารต้องเปิดดูแต่ละเครื่องเองและไม่มีสรุปอัตโนมัติ"],
+      ["วิธีทำ", "เขียน Go แบบ standalone อ่าน SQL Server แบบ read-only, คำนวณเวลาเข้า/ออก/สาย/ออกก่อน, realtime poll ทุก 10 วินาที, summary 09:00 และ 18:00 พร้อม retry queue, Telegram Bot แบบ long polling และ Web Dashboard พอร์ต 8090"],
+      ["ผลลัพธ์", "ใช้งานจริงกับครู 100+ คน — แจ้งเตือนสแกนเข้า-ออกทันที, สรุปครบทุกคนไม่ตัดชื่อ, ตรวจคนลืมเช็คชื่อเช้า, สร้าง Excel รายวันและลบอัตโนมัติหลัง 30 วัน โดยไม่เปิดพอร์ตออกอินเทอร์เน็ต"],
+    ],
+    tags: ["Go", "Telegram Bot", "SQL Server", "Windows 7", "Excel", "Automation"],
+    links: [],
+    art: {
+      kind: "image",
+      src: "assets/img/projects/stw-teachercheck.jpg",
+      w: 1440,
+      h: 900,
+      shot: {
+        full: "assets/img/projects/stw-teachercheck.jpg",
+        alt: "ภาพรวมโปรเจกต์ STW_TeacherCheck — ระบบเช็คชื่อครูผ่านลายนิ้วมือส่งสรุปเข้า Telegram พร้อมภาพแชทที่ปิดชื่อครูทั้งหมด",
+      },
+    },
+  },
+  {
     id: "tesa2025",
     status: "TESA Top Gun Rally 2025",
     title: "Drone Detection & Tracking",

@@ -128,8 +128,8 @@ export function Projects({ open }: { open: OpenShots }) {
           note="ตั้งแต่เซ็นเซอร์ถึง dashboard แต่ละงานบอกว่าปัญหาคืออะไร ผมทำส่วนไหน และได้ผลอะไร"
         />
         <div className="bento">
-          {PROJECTS.map((project, i) => (
-            <ProjectCard key={project.id} project={project} feature={project.featured ?? i === 0} open={open} />
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.id} project={project} feature={project.featured === true} open={open} />
           ))}
         </div>
         <SoWhat>
